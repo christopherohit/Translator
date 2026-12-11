@@ -34,3 +34,12 @@ def english_to_french(english_text: str):
 def french_to_english(french_text: str):
     """Function takes the string in french and return translated string in english"""
     try:
+        translation = language_translator.translate(
+            text=french_text,
+            model_id='fr-en').get_result()
+        #Getting the pure translation string
+        english_text = translation['translations'][0]['translation']
+        return english_text
+    except Exception as error:
+        print(error)
+        return None
